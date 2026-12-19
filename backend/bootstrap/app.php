@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->appendToPriorityList(\Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class, \App\Modules\Tenants\Http\Middleware\SetTenantFromUser::class);
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {

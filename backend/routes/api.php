@@ -7,8 +7,10 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Asclevia API: all routes live under /api/v1
 |--------------------------------------------------------------------------
-| Later phases add module route files here (auth, clients, ...).
+| Each module keeps its routes in routes/api/<module>.php and is required here.
 */
 Route::prefix('v1')->group(function () {
     Route::get('/health', HealthController::class);
+
+    require __DIR__.'/api/auth.php';
 });
